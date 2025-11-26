@@ -1,0 +1,1957 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Easychain System - Sistema Prisional</title>
+    <style>
+        :root {
+            --primary: #2E8B57;
+            --secondary: #1E90FF;
+            --light: #F8F9FA;
+            --dark: #343A40;
+            --success: #28A745;
+            --danger: #DC3545;
+            --warning: #FFC107;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: var(--dark);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .auth-section {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .btn-light {
+            background-color: var(--light);
+            color: var(--dark);
+        }
+        
+        .btn-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+        
+        .btn-warning {
+            background-color: var(--warning);
+            color: var(--dark);
+        }
+        
+        .btn-sm {
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+        
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        
+        .main-content {
+            display: none;
+            margin-top: 20px;
+        }
+        
+        .dashboard {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 20px;
+        }
+        
+        .sidebar {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 10px;
+        }
+        
+        .sidebar-menu a {
+            display: block;
+            padding: 10px;
+            border-radius: 4px;
+            text-decoration: none;
+            color: var(--dark);
+            transition: all 0.3s;
+        }
+        
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .content {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .content-section {
+            display: none;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .card-header {
+            font-weight: bold;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .table th, .table td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .table th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .badge-success {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .badge-warning {
+            background-color: var(--warning);
+            color: var(--dark);
+        }
+        
+        .badge-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+        
+        .login-container, .register-container {
+            max-width: 500px;
+            margin: 50px auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .login-container h2, .register-container h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .alert {
+            padding: 10px 15px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+        
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .alert-danger {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .status-bar {
+            height: 10px;
+            background-color: #eee;
+            border-radius: 5px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        
+        .status-fill {
+            height: 100%;
+            border-radius: 5px;
+        }
+        
+        .status-good {
+            background-color: var(--success);
+            width: 80%;
+        }
+        
+        .status-medium {
+            background-color: var(--warning);
+            width: 50%;
+        }
+        
+        .status-bad {
+            background-color: var(--danger);
+            width: 20%;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        .detento-select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        .search-box {
+            margin-bottom: 15px;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .stat-card h3 {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        
+        .stat-card p {
+            font-size: 24px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">Easychain System</div>
+            <div class="auth-section">
+                <button id="loginBtn" class="btn btn-light">Login</button>
+                <button id="registerBtn" class="btn btn-light">Cadastro</button>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <!-- Tela de Login -->
+        <div id="loginContainer" class="login-container">
+            <h2>Login do Inspetor</h2>
+            <div id="loginAlert" class="alert" style="display: none;"></div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">E-mail</label>
+                    <input type="email" id="loginEmail" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Senha</label>
+                    <input type="password" id="loginPassword" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Entrar</button>
+            </form>
+        </div>
+        
+        <!-- Tela de Cadastro -->
+        <div id="registerContainer" class="register-container" style="display: none;">
+            <h2>Cadastro do Inspetor</h2>
+            <div id="registerAlert" class="alert" style="display: none;"></div>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="registerName">Nome Completo</label>
+                    <input type="text" id="registerName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">E-mail</label>
+                    <input type="email" id="registerEmail" class="form-control" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="registerRG">RG</label>
+                        <input type="text" id="registerRG" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerCPF">CPF</label>
+                        <input type="text" id="registerCPF" class="form-control" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="registerPosition">Cargo</label>
+                    <input type="text" id="registerPosition" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Senha</label>
+                    <input type="password" id="registerPassword" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerConfirmPassword">Confirmar Senha</label>
+                    <input type="password" id="registerConfirmPassword" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Cadastrar</button>
+            </form>
+        </div>
+        
+        <!-- Conteúdo Principal (Dashboard) -->
+        <div id="mainContent" class="main-content">
+            <div class="dashboard">
+                <div class="sidebar">
+                    <ul class="sidebar-menu">
+                        <li><a href="#" class="menu-item active" data-section="dashboard">Dashboard</a></li>
+                        <li><a href="#" class="menu-item" data-section="detentos">Cadastro de Detentos</a></li>
+                        <li><a href="#" class="menu-item" data-section="visitas">Cadastro de Visitas</a></li>
+                        <li><a href="#" class="menu-item" data-section="agendamento">Agendamento de Visitas</a></li>
+                        <li><a href="#" class="menu-item" data-section="advogados">Cadastro de Advogados</a></li>
+                        <li><a href="#" class="menu-item" data-section="historico">Histórico Interno</a></li>
+                        <li><a href="#" class="menu-item" data-section="status">Status do Detento</a></li>
+                        <li><a href="#" id="logoutBtn" class="menu-item">Sair</a></li>
+                    </ul>
+                </div>
+                
+                <div class="content">
+                    <!-- Dashboard -->
+                    <div id="dashboardSection" class="content-section active">
+                        <h2>Dashboard</h2>
+                        <div class="stats-container">
+                            <div class="stat-card">
+                                <h3>Total de Detentos</h3>
+                                <p id="totalDetentos">0</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Visitas Agendadas</h3>
+                                <p id="totalVisitas">0</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Advogados Cadastrados</h3>
+                                <p id="totalAdvogados">0</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Visitas Pendentes</h3>
+                                <p id="visitasPendentes">0</p>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">Detentos Recentes</div>
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Pavilhão</th>
+                                        <th>Regime</th>
+                                        <th>Tempo de Pena</th>
+                                        <th>Score</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentDetentos">
+                                    <!-- Dados serão preenchidos via JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">Próximas Visitas</div>
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Visitante</th>
+                                        <th>Detento</th>
+                                        <th>Data</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="proximasVisitas">
+                                    <!-- Dados serão preenchidos via JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Cadastro de Detentos -->
+                    <div id="detentosSection" class="content-section">
+                        <h2>Cadastro de Detentos</h2>
+                        <form id="detentoForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="detentoNome">Nome Completo</label>
+                                    <input type="text" id="detentoNome" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="detentoIdade">Idade</label>
+                                    <input type="number" id="detentoIdade" class="form-control" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="detentoEndereco">Endereço</label>
+                                <input type="text" id="detentoEndereco" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="detentoAltura">Altura (cm)</label>
+                                    <input type="number" id="detentoAltura" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="detentoPeso">Peso (kg)</label>
+                                    <input type="number" id="detentoPeso" class="form-control" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="detentoFoto">Foto (URL)</label>
+                                <input type="text" id="detentoFoto" class="form-control">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="detentoMotivo">Motivo da Prisão</label>
+                                <textarea id="detentoMotivo" class="form-control" required></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="detentoArtigo">Artigo do Código Penal</label>
+                                <input type="text" id="detentoArtigo" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="detentoObjetivos">Objetivos Pessoais</label>
+                                <textarea id="detentoObjetivos" class="form-control"></textarea>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="detentoTempoPena">Tempo de Pena (anos)</label>
+                                    <input type="number" id="detentoTempoPena" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="detentoPavilhao">Pavilhão</label>
+                                    <select id="detentoPavilhao" class="form-control" required>
+                                        <option value="">Selecione</option>
+                                        <option value="A">A</option>
+                                        <option value="B">B</option>
+                                        <option value="C">C</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="detentoRegime">Tipo de Regime</label>
+                                    <select id="detentoRegime" class="form-control" required>
+                                        <option value="">Selecione</option>
+                                        <option value="Aberto">Aberto</option>
+                                        <option value="Fechado">Fechado</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="detentoTempoVisita">Tempo Inicial de Visita (minutos)</label>
+                                    <input type="number" id="detentoTempoVisita" class="form-control" value="10" required>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary">Cadastrar Detento</button>
+                        </form>
+                        
+                        <div class="card" style="margin-top: 20px;">
+                            <div class="card-header">Detentos Cadastrados</div>
+                            <div class="search-box">
+                                <input type="text" id="searchDetento" placeholder="Buscar detento...">
+                            </div>
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Pavilhão</th>
+                                        <th>Regime</th>
+                                        <th>Tempo de Pena</th>
+                                        <th>Score</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="detentosList">
+                                    <!-- Dados serão preenchidos via JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Cadastro de Visitas -->
+                    <div id="visitasSection" class="content-section">
+                        <h2>Cadastro de Visitas</h2>
+                        <form id="visitaForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="visitaNome">Nome Completo</label>
+                                    <input type="text" id="visitaNome" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="visitaRG">RG</label>
+                                    <input type="text" id="visitaRG" class="form-control" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="visitaCPF">CPF</label>
+                                    <input type="text" id="visitaCPF" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="visitaParentesco">Grau de Parentesco</label>
+                                    <input type="text" id="visitaParentesco" class="form-control" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="visitaAntecedentes">Antecedentes Criminais</label>
+                                <select id="visitaAntecedentes" class="form-control" required>
+                                    <option value="">Selecione</option>
+                                    <option value="Sim">Sim</option>
+                                    <option value="Não">Não</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="visitaDetento">Detento a ser Visitado</label>
+                                <select id="visitaDetento" class="detento-select" required>
+                                    <option value="">Selecione o detento</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <div id="visitaValidacao" class="alert" style="display: none;"></div>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary">Cadastrar Visita</button>
+                        </form>
+                        
+                        <div class="card" style="margin-top: 20px;">
+                            <div class="card-header">Visitas Cadastradas</div>
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Parentesco</th>
+                                        <th>Detento</th>
+                                        <th>Validação</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="visitasList">
+                                    <!-- Dados serão preenchidos via JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Agendamento de Visitas -->
+                    <div id="agendamentoSection" class="content-section">
+                        <h2>Agendamento de Visitas</h2>
+                        <form id="agendamentoForm">
+                            <div class="form-group">
+                                <label for="agendamentoVisitante">Visitante</label>
+                                <select id="agendamentoVisitante" class="detento-select" required>
+                                    <option value="">Selecione o visitante</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="agendamentoData">Data</label>
+                                    <input type="date" id="agendamentoData" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="agendamentoHora">Hora</label>
+                                    <input type="time" id="agendamentoHora" class="form-control" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="agendamentoItens">Itens que serão levados</label>
+                                <textarea id="agendamentoItens" class="form-control" placeholder="Descreva os itens que serão levados"></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <div class="alert alert-warning">
+                                    <strong>Atenção:</strong> Os objetos levados estão sujeitos a revista, e em caso de mercadoria suspeita, a visita será interrompida e o visitante preso em flagrante.
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary">Agendar Visita</button>
+                        </form>
+                        
+                        <div class="card" style="margin-top: 20px;">
+                            <div class="card-header">Visitas Agendadas</div>
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Visitante</th>
+                                        <th>Detento</th>
+                                        <th>Data/Hora</th>
+                                        <th>Status</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="agendamentosList">
+                                    <!-- Dados serão preenchidos via JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Cadastro de Advogados -->
+                    <div id="advogadosSection" class="content-section">
+                        <h2>Cadastro de Advogados</h2>
+                        <form id="advogadoForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="advogadoNome">Nome Completo</label>
+                                    <input type="text" id="advogadoNome" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="advogadoOAB">Número da OAB</label>
+                                    <input type="text" id="advogadoOAB" class="form-control" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="advogadoRG">RG</label>
+                                    <input type="text" id="advogadoRG" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="advogadoCPF">CPF</label>
+                                    <input type="text" id="advogadoCPF" class="form-control" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="advogadoDetento">Detento Vinculado</label>
+                                <select id="advogadoDetento" class="detento-select" required>
+                                    <option value="">Selecione o detento</option>
+                                </select>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary">Cadastrar Advogado</button>
+                        </form>
+                        
+                        <div class="card" style="margin-top: 20px;">
+                            <div class="card-header">Advogados Cadastrados</div>
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>OAB</th>
+                                        <th>Detento</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="advogadosList">
+                                    <!-- Dados serão preenchidos via JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Histórico Interno -->
+                    <div id="historicoSection" class="content-section">
+                        <h2>Histórico Interno do Detento</h2>
+                        <div class="form-group">
+                            <label for="historicoDetento">Selecionar Detento</label>
+                            <select id="historicoDetento" class="detento-select" required>
+                                <option value="">Selecione o detento</option>
+                            </select>
+                        </div>
+                        
+                        <div id="historicoDetalhes" style="display: none;">
+                            <div class="card">
+                                <div class="card-header">Informações do Detento</div>
+                                <div id="detentoInfo"></div>
+                            </div>
+                            
+                            <div class="card">
+                                <div class="card-header">Registrar Infração</div>
+                                <form id="infracaoForm">
+                                    <div class="form-group">
+                                        <label for="infracaoTipo">Tipo de Infração</label>
+                                        <input type="text" id="infracaoTipo" class="form-control" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="infracaoDescricao">Descrição</label>
+                                        <textarea id="infracaoDescricao" class="form-control" required></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="infracaoData">Data</label>
+                                        <input type="date" id="infracaoData" class="form-control" required>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">Registrar Infração</button>
+                                </form>
+                            </div>
+                            
+                            <div class="card">
+                                <div class="card-header">Histórico de Infrações</div>
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Data</th>
+                                            <th>Tipo</th>
+                                            <th>Descrição</th>
+                                            <th>Ações</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="historicoInfracoes">
+                                        <!-- Dados serão preenchidos via JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <div class="card">
+                                <div class="card-header">Histórico de Visitas</div>
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Data</th>
+                                            <th>Visitante</th>
+                                            <th>Parentesco</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="historicoVisitas">
+                                        <!-- Dados serão preenchidos via JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Status do Detento -->
+                    <div id="statusSection" class="content-section">
+                        <h2>Status do Detento</h2>
+                        <div class="form-group">
+                            <label for="statusDetento">Selecionar Detento</label>
+                            <select id="statusDetento" class="detento-select" required>
+                                <option value="">Selecione o detento</option>
+                            </select>
+                        </div>
+                        
+                        <div id="statusDetalhes" style="display: none;">
+                            <div class="card">
+                                <div class="card-header">Informações do Detento</div>
+                                <div id="statusInfo"></div>
+                            </div>
+                            
+                            <div class="card">
+                                <div class="card-header">Atualizar Status</div>
+                                <form id="statusForm">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="statusPavilhao">Pavilhão</label>
+                                            <select id="statusPavilhao" class="form-control" required>
+                                                <option value="A">A</option>
+                                                <option value="B">B</option>
+                                                <option value="C">C</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="statusRegime">Tipo de Regime</label>
+                                            <select id="statusRegime" class="form-control" required>
+                                                <option value="Aberto">Aberto</option>
+                                                <option value="Fechado">Fechado</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="statusCela">Tipo de Cela</label>
+                                            <select id="statusCela" class="form-control" required>
+                                                <option value="Compartilhada">Compartilhada</option>
+                                                <option value="Solitária">Solitária</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="statusTempoVisita">Tempo de Visita (minutos)</label>
+                                            <input type="number" id="statusTempoVisita" class="form-control" required>
+                                        </div>
+                                    </div>
+                                    
+                                    <button type="submit" class="btn btn-primary">Atualizar Status</button>
+                                </form>
+                            </div>
+                            
+                            <div class="card">
+                                <div class="card-header">Score Comportamental</div>
+                                <div id="scoreInfo"></div>
+                                <div class="status-bar">
+                                    <div id="scoreBar" class="status-fill status-good"></div>
+                                </div>
+                                <p id="scoreText"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal para confirmação de agendamento -->
+    <div id="agendamentoModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Confirmação de Agendamento</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <p>Você confirma que está ciente de que os objetos levados estão sujeitos a revista, e em caso de mercadoria suspeita, a visita será interrompida e o visitante preso em flagrante?</p>
+            <div style="text-align: right; margin-top: 20px;">
+                <button id="confirmAgendamento" class="btn btn-primary">Confirmar</button>
+                <button class="btn btn-light close-modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sistema de autenticação
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elementos da interface
+            const loginBtn = document.getElementById('loginBtn');
+            const registerBtn = document.getElementById('registerBtn');
+            const loginContainer = document.getElementById('loginContainer');
+            const registerContainer = document.getElementById('registerContainer');
+            const mainContent = document.getElementById('mainContent');
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const menuItems = document.querySelectorAll('.menu-item');
+            const contentSections = document.querySelectorAll('.content-section');
+            
+            // Verificar se há um usuário logado
+            checkAuth();
+            
+            // Event Listeners
+            loginBtn.addEventListener('click', function() {
+                loginContainer.style.display = 'block';
+                registerContainer.style.display = 'none';
+            });
+            
+            registerBtn.addEventListener('click', function() {
+                registerContainer.style.display = 'block';
+                loginContainer.style.display = 'none';
+            });
+            
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = document.getElementById('loginEmail').value;
+                const password = document.getElementById('loginPassword').value;
+                
+                loginUser(email, password);
+            });
+            
+            registerForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const name = document.getElementById('registerName').value;
+                const email = document.getElementById('registerEmail').value;
+                const rg = document.getElementById('registerRG').value;
+                const cpf = document.getElementById('registerCPF').value;
+                const position = document.getElementById('registerPosition').value;
+                const password = document.getElementById('registerPassword').value;
+                const confirmPassword = document.getElementById('registerConfirmPassword').value;
+                
+                if (password !== confirmPassword) {
+                    showAlert('registerAlert', 'As senhas não coincidem!', 'danger');
+                    return;
+                }
+                
+                registerUser(name, email, rg, cpf, position, password);
+            });
+            
+            logoutBtn.addEventListener('click', function() {
+                localStorage.removeItem('currentUser');
+                checkAuth();
+            });
+            
+            // Navegação do menu
+            menuItems.forEach(item => {
+                if (item.id !== 'logoutBtn') {
+                    item.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        const section = this.getAttribute('data-section');
+                        
+                        // Atualizar menu ativo
+                        menuItems.forEach(i => i.classList.remove('active'));
+                        this.classList.add('active');
+                        
+                        // Mostrar seção correspondente
+                        contentSections.forEach(s => s.classList.remove('active'));
+                        document.getElementById(section + 'Section').classList.add('active');
+                        
+                        // Carregar dados específicos da seção
+                        if (section === 'dashboard') {
+                            loadDashboardData();
+                        } else if (section === 'detentos') {
+                            loadDetentosList();
+                        } else if (section === 'visitas') {
+                            loadVisitasList();
+                            loadDetentosSelect('visitaDetento');
+                        } else if (section === 'agendamento') {
+                            loadAgendamentosList();
+                            loadVisitasSelect('agendamentoVisitante');
+                        } else if (section === 'advogados') {
+                            loadAdvogadosList();
+                            loadDetentosSelect('advogadoDetento');
+                        } else if (section === 'historico') {
+                            loadDetentosSelect('historicoDetento');
+                        } else if (section === 'status') {
+                            loadDetentosSelect('statusDetento');
+                        }
+                    });
+                }
+            });
+            
+            // Funções de autenticação
+            function checkAuth() {
+                const currentUser = localStorage.getItem('currentUser');
+                
+                if (currentUser) {
+                    // Usuário está logado
+                    loginContainer.style.display = 'none';
+                    registerContainer.style.display = 'none';
+                    mainContent.style.display = 'block';
+                    
+                    // Carregar dados do dashboard
+                    loadDashboardData();
+                    loadDetentosList();
+                } else {
+                    // Usuário não está logado
+                    loginContainer.style.display = 'block';
+                    registerContainer.style.display = 'none';
+                    mainContent.style.display = 'none';
+                }
+            }
+            
+            function loginUser(email, password) {
+                const users = JSON.parse(localStorage.getItem('users') || '[]');
+                const user = users.find(u => u.email === email && u.password === password);
+                
+                if (user) {
+                    localStorage.setItem('currentUser', JSON.stringify(user));
+                    showAlert('loginAlert', 'Login realizado com sucesso!', 'success');
+                    setTimeout(() => {
+                        checkAuth();
+                    }, 1000);
+                } else {
+                    showAlert('loginAlert', 'E-mail ou senha incorretos!', 'danger');
+                }
+            }
+            
+            function registerUser(name, email, rg, cpf, position, password) {
+                const users = JSON.parse(localStorage.getItem('users') || '[]');
+                
+                // Verificar se o usuário já existe
+                if (users.find(u => u.email === email)) {
+                    showAlert('registerAlert', 'Este e-mail já está cadastrado!', 'danger');
+                    return;
+                }
+                
+                // Adicionar novo usuário
+                const newUser = {
+                    id: Date.now(),
+                    name,
+                    email,
+                    rg,
+                    cpf,
+                    position,
+                    password
+                };
+                
+                users.push(newUser);
+                localStorage.setItem('users', JSON.stringify(users));
+                
+                showAlert('registerAlert', 'Cadastro realizado com sucesso!', 'success');
+                
+                // Limpar formulário
+                registerForm.reset();
+                
+                // Redirecionar para login após 2 segundos
+                setTimeout(() => {
+                    loginContainer.style.display = 'block';
+                    registerContainer.style.display = 'none';
+                }, 2000);
+            }
+            
+            function showAlert(containerId, message, type) {
+                const alertContainer = document.getElementById(containerId);
+                alertContainer.textContent = message;
+                alertContainer.className = `alert alert-${type}`;
+                alertContainer.style.display = 'block';
+                
+                setTimeout(() => {
+                    alertContainer.style.display = 'none';
+                }, 5000);
+            }
+            
+            // Funções para gerenciar dados
+            function loadDashboardData() {
+                // Carregar dados dos detentos
+                const detentos = JSON.parse(localStorage.getItem('detentos') || '[]');
+                document.getElementById('totalDetentos').textContent = detentos.length;
+                
+                // Carregar dados das visitas
+                const visitas = JSON.parse(localStorage.getItem('visitas') || '[]');
+                document.getElementById('totalVisitas').textContent = visitas.length;
+                
+                // Carregar dados dos advogados
+                const advogados = JSON.parse(localStorage.getItem('advogados') || '[]');
+                document.getElementById('totalAdvogados').textContent = advogados.length;
+                
+                // Carregar dados dos agendamentos
+                const agendamentos = JSON.parse(localStorage.getItem('agendamentos') || '[]');
+                const visitasPendentes = agendamentos.filter(a => a.status === 'Pendente').length;
+                document.getElementById('visitasPendentes').textContent = visitasPendentes;
+                
+                // Preencher lista de detentos recentes
+                const recentDetentos = document.getElementById('recentDetentos');
+                recentDetentos.innerHTML = '';
+                
+                const recentes = detentos.slice(-5).reverse(); // Últimos 5 cadastrados
+                
+                recentes.forEach(detento => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${detento.nome}</td>
+                        <td>${detento.pavilhao}</td>
+                        <td>${detento.regime}</td>
+                        <td>${detento.tempoPena} anos</td>
+                        <td><span class="badge ${getScoreBadgeClass(detento.score)}">${detento.score}</span></td>
+                    `;
+                    recentDetentos.appendChild(row);
+                });
+                
+                // Preencher lista de próximas visitas
+                const proximasVisitas = document.getElementById('proximasVisitas');
+                proximasVisitas.innerHTML = '';
+                
+                const hoje = new Date();
+                const proximosAgendamentos = agendamentos
+                    .filter(a => new Date(a.data) >= hoje)
+                    .slice(0, 5); // Próximos 5 agendamentos
+                
+                proximosAgendamentos.forEach(agendamento => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${agendamento.visitanteNome}</td>
+                        <td>${agendamento.detentoNome}</td>
+                        <td>${formatarData(agendamento.data)} ${agendamento.hora}</td>
+                        <td><span class="badge ${getStatusBadgeClass(agendamento.status)}">${agendamento.status}</span></td>
+                    `;
+                    proximasVisitas.appendChild(row);
+                });
+            }
+            
+            // Gerenciamento de detentos
+            const detentoForm = document.getElementById('detentoForm');
+            const detentosList = document.getElementById('detentosList');
+            const searchDetento = document.getElementById('searchDetento');
+            
+            detentoForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const novoDetento = {
+                    id: Date.now(),
+                    nome: document.getElementById('detentoNome').value,
+                    idade: document.getElementById('detentoIdade').value,
+                    endereco: document.getElementById('detentoEndereco').value,
+                    altura: document.getElementById('detentoAltura').value,
+                    peso: document.getElementById('detentoPeso').value,
+                    foto: document.getElementById('detentoFoto').value,
+                    motivo: document.getElementById('detentoMotivo').value,
+                    artigo: document.getElementById('detentoArtigo').value,
+                    objetivos: document.getElementById('detentoObjetivos').value,
+                    tempoPena: document.getElementById('detentoTempoPena').value,
+                    pavilhao: document.getElementById('detentoPavilhao').value,
+                    regime: document.getElementById('detentoRegime').value,
+                    cela: 'Compartilhada', // Valor padrão
+                    tempoVisita: document.getElementById('detentoTempoVisita').value,
+                    score: 80, // Score inicial
+                    historico: [],
+                    dataCadastro: new Date().toLocaleDateString('pt-BR')
+                };
+                
+                // Salvar detento
+                const detentos = JSON.parse(localStorage.getItem('detentos') || '[]');
+                detentos.push(novoDetento);
+                localStorage.setItem('detentos', JSON.stringify(detentos));
+                
+                // Limpar formulário
+                detentoForm.reset();
+                
+                // Atualizar lista
+                loadDetentosList();
+                
+                // Atualizar dashboard
+                loadDashboardData();
+                
+                alert('Detento cadastrado com sucesso!');
+            });
+            
+            searchDetento.addEventListener('input', function() {
+                loadDetentosList(this.value);
+            });
+            
+            function loadDetentosList(searchTerm = '') {
+                const detentos = JSON.parse(localStorage.getItem('detentos') || '[]');
+                detentosList.innerHTML = '';
+                
+                const filteredDetentos = searchTerm 
+                    ? detentos.filter(d => d.nome.toLowerCase().includes(searchTerm.toLowerCase()))
+                    : detentos;
+                
+                filteredDetentos.forEach(detento => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${detento.nome}</td>
+                        <td>${detento.pavilhao}</td>
+                        <td>${detento.regime}</td>
+                        <td>${detento.tempoPena} anos</td>
+                        <td><span class="badge ${getScoreBadgeClass(detento.score)}">${detento.score}</span></td>
+                        <td>
+                            <button class="btn btn-secondary btn-sm" onclick="editDetento(${detento.id})">Editar</button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteDetento(${detento.id})">Excluir</button>
+                        </td>
+                    `;
+                    detentosList.appendChild(row);
+                });
+            }
+            
+            function loadDetentosSelect(selectId) {
+                const select = document.getElementById(selectId);
+                select.innerHTML = '<option value="">Selecione o detento</option>';
+                
+                const detentos = JSON.parse(localStorage.getItem('detentos') || '[]');
+                
+                detentos.forEach(detento => {
+                    const option = document.createElement('option');
+                    option.value = detento.id;
+                    option.textContent = detento.nome;
+                    select.appendChild(option);
+                });
+            }
+            
+            // Cadastro de Visitas
+            const visitaForm = document.getElementById('visitaForm');
+            const visitasList = document.getElementById('visitasList');
+            const visitaAntecedentes = document.getElementById('visitaAntecedentes');
+            const visitaValidacao = document.getElementById('visitaValidacao');
+            
+            visitaForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const detentoId = document.getElementById('visitaDetento').value;
+                const detento = getDetentoById(parseInt(detentoId));
+                
+                const novaVisita = {
+                    id: Date.now(),
+                    nome: document.getElementById('visitaNome').value,
+                    rg: document.getElementById('visitaRG').value,
+                    cpf: document.getElementById('visitaCPF').value,
+                    parentesco: document.getElementById('visitaParentesco').value,
+                    antecedentes: document.getElementById('visitaAntecedentes').value,
+                    detentoId: parseInt(detentoId),
+                    detentoNome: detento ? detento.nome : '',
+                    validacao: validarVisita(document.getElementById('visitaAntecedentes').value, document.getElementById('visitaParentesco').value),
+                    dataCadastro: new Date().toLocaleDateString('pt-BR')
+                };
+                
+                // Salvar visita
+                const visitas = JSON.parse(localStorage.getItem('visitas') || '[]');
+                visitas.push(novaVisita);
+                localStorage.setItem('visitas', JSON.stringify(visitas));
+                
+                // Limpar formulário
+                visitaForm.reset();
+                visitaValidacao.style.display = 'none';
+                
+                // Atualizar lista
+                loadVisitasList();
+                
+                // Atualizar dashboard
+                loadDashboardData();
+                
+                alert('Visita cadastrada com sucesso!');
+            });
+            
+            visitaAntecedentes.addEventListener('change', function() {
+                validarVisitaForm();
+            });
+            
+            document.getElementById('visitaParentesco').addEventListener('input', function() {
+                validarVisitaForm();
+            });
+            
+            function validarVisitaForm() {
+                const antecedentes = document.getElementById('visitaAntecedentes').value;
+                const parentesco = document.getElementById('visitaParentesco').value;
+                
+                if (antecedentes && parentesco) {
+                    const validacao = validarVisita(antecedentes, parentesco);
+                    
+                    if (validacao === 'Permitida') {
+                        visitaValidacao.className = 'alert alert-success';
+                        visitaValidacao.textContent = 'Visita permitida: Não há antecedentes criminais e é familiar do detento.';
+                    } else {
+                        visitaValidacao.className = 'alert alert-danger';
+                        visitaValidacao.textContent = 'Visita não permitida: Visitante possui antecedentes criminais ou não é familiar do detento.';
+                    }
+                    
+                    visitaValidacao.style.display = 'block';
+                } else {
+                    visitaValidacao.style.display = 'none';
+                }
+            }
+            
+            function validarVisita(antecedentes, parentesco) {
+                // Lógica de validação: se não tiver antecedentes e for familiar, é permitido
+                const parentescosPermitidos = ['Pai', 'Mãe', 'Filho', 'Filha', 'Irmão', 'Irmã', 'Esposo', 'Esposa', 'Avô', 'Avó', 'Neto', 'Neta'];
+                
+                if (antecedentes === 'Não' && parentescosPermitidos.includes(parentesco)) {
+                    return 'Permitida';
+                } else {
+                    return 'Não Permitida';
+                }
+            }
+            
+            function loadVisitasList() {
+                const visitas = JSON.parse(localStorage.getItem('visitas') || '[]');
+                visitasList.innerHTML = '';
+                
+                visitas.forEach(visita => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${visita.nome}</td>
+                        <td>${visita.parentesco}</td>
+                        <td>${visita.detentoNome}</td>
+                        <td><span class="badge ${visita.validacao === 'Permitida' ? 'badge-success' : 'badge-danger'}">${visita.validacao}</span></td>
+                        <td>
+                            <button class="btn btn-secondary btn-sm" onclick="editVisita(${visita.id})">Editar</button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteVisita(${visita.id})">Excluir</button>
+                        </td>
+                    `;
+                    visitasList.appendChild(row);
+                });
+            }
+            
+            function loadVisitasSelect(selectId) {
+                const select = document.getElementById(selectId);
+                select.innerHTML = '<option value="">Selecione o visitante</option>';
+                
+                const visitas = JSON.parse(localStorage.getItem('visitas') || '[]');
+                const visitasPermitidas = visitas.filter(v => v.validacao === 'Permitida');
+                
+                visitasPermitidas.forEach(visita => {
+                    const option = document.createElement('option');
+                    option.value = visita.id;
+                    option.textContent = `${visita.nome} (${visita.parentesco} de ${visita.detentoNome})`;
+                    select.appendChild(option);
+                });
+            }
+            
+            // Agendamento de Visitas
+            const agendamentoForm = document.getElementById('agendamentoForm');
+            const agendamentosList = document.getElementById('agendamentosList');
+            
+            agendamentoForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const visitanteId = document.getElementById('agendamentoVisitante').value;
+                const visitante = getVisitaById(parseInt(visitanteId));
+                const detento = getDetentoById(visitante.detentoId);
+                
+                const novoAgendamento = {
+                    id: Date.now(),
+                    visitanteId: parseInt(visitanteId),
+                    visitanteNome: visitante.nome,
+                    detentoId: visitante.detentoId,
+                    detentoNome: detento.nome,
+                    data: document.getElementById('agendamentoData').value,
+                    hora: document.getElementById('agendamentoHora').value,
+                    itens: document.getElementById('agendamentoItens').value,
+                    status: 'Pendente',
+                    dataAgendamento: new Date().toLocaleDateString('pt-BR')
+                };
+                
+                // Salvar agendamento
+                const agendamentos = JSON.parse(localStorage.getItem('agendamentos') || '[]');
+                agendamentos.push(novoAgendamento);
+                localStorage.setItem('agendamentos', JSON.stringify(agendamentos));
+                
+                // Limpar formulário
+                agendamentoForm.reset();
+                
+                // Atualizar lista
+                loadAgendamentosList();
+                
+                // Atualizar dashboard
+                loadDashboardData();
+                
+                alert('Visita agendada com sucesso!');
+            });
+            
+            function loadAgendamentosList() {
+                const agendamentos = JSON.parse(localStorage.getItem('agendamentos') || '[]');
+                agendamentosList.innerHTML = '';
+                
+                agendamentos.forEach(agendamento => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${agendamento.visitanteNome}</td>
+                        <td>${agendamento.detentoNome}</td>
+                        <td>${formatarData(agendamento.data)} ${agendamento.hora}</td>
+                        <td><span class="badge ${getStatusBadgeClass(agendamento.status)}">${agendamento.status}</span></td>
+                        <td>
+                            <button class="btn btn-secondary btn-sm" onclick="editAgendamento(${agendamento.id})">Editar</button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteAgendamento(${agendamento.id})">Excluir</button>
+                            ${agendamento.status === 'Pendente' ? 
+                                `<button class="btn btn-success btn-sm" onclick="confirmarVisita(${agendamento.id})">Confirmar</button>` : 
+                                ''}
+                        </td>
+                    `;
+                    agendamentosList.appendChild(row);
+                });
+            }
+            
+            // Cadastro de Advogados
+            const advogadoForm = document.getElementById('advogadoForm');
+            const advogadosList = document.getElementById('advogadosList');
+            
+            advogadoForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const detentoId = document.getElementById('advogadoDetento').value;
+                const detento = getDetentoById(parseInt(detentoId));
+                
+                const novoAdvogado = {
+                    id: Date.now(),
+                    nome: document.getElementById('advogadoNome').value,
+                    oab: document.getElementById('advogadoOAB').value,
+                    rg: document.getElementById('advogadoRG').value,
+                    cpf: document.getElementById('advogadoCPF').value,
+                    detentoId: parseInt(detentoId),
+                    detentoNome: detento ? detento.nome : '',
+                    dataCadastro: new Date().toLocaleDateString('pt-BR')
+                };
+                
+                // Salvar advogado
+                const advogados = JSON.parse(localStorage.getItem('advogados') || '[]');
+                advogados.push(novoAdvogado);
+                localStorage.setItem('advogados', JSON.stringify(advogados));
+                
+                // Limpar formulário
+                advogadoForm.reset();
+                
+                // Atualizar lista
+                loadAdvogadosList();
+                
+                // Atualizar dashboard
+                loadDashboardData();
+                
+                alert('Advogado cadastrado com sucesso!');
+            });
+            
+            function loadAdvogadosList() {
+                const advogados = JSON.parse(localStorage.getItem('advogados') || '[]');
+                advogadosList.innerHTML = '';
+                
+                advogados.forEach(advogado => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${advogado.nome}</td>
+                        <td>${advogado.oab}</td>
+                        <td>${advogado.detentoNome}</td>
+                        <td>
+                            <button class="btn btn-secondary btn-sm" onclick="editAdvogado(${advogado.id})">Editar</button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteAdvogado(${advogado.id})">Excluir</button>
+                        </td>
+                    `;
+                    advogadosList.appendChild(row);
+                });
+            }
+            
+            // Histórico Interno
+            const historicoDetento = document.getElementById('historicoDetento');
+            const historicoDetalhes = document.getElementById('historicoDetalhes');
+            const infracaoForm = document.getElementById('infracaoForm');
+            
+            historicoDetento.addEventListener('change', function() {
+                const detentoId = this.value;
+                
+                if (detentoId) {
+                    loadHistoricoDetento(parseInt(detentoId));
+                    historicoDetalhes.style.display = 'block';
+                } else {
+                    historicoDetalhes.style.display = 'none';
+                }
+            });
+            
+            infracaoForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const detentoId = parseInt(historicoDetento.value);
+                if (!detentoId) return;
+                
+                const novaInfracao = {
+                    id: Date.now(),
+                    tipo: document.getElementById('infracaoTipo').value,
+                    descricao: document.getElementById('infracaoDescricao').value,
+                    data: document.getElementById('infracaoData').value,
+                    dataRegistro: new Date().toLocaleDateString('pt-BR')
+                };
+                
+                // Atualizar detento com nova infração
+                const detentos = JSON.parse(localStorage.getItem('detentos') || '[]');
+                const detentoIndex = detentos.findIndex(d => d.id === detentoId);
+                
+                if (detentoIndex !== -1) {
+                    // Adicionar infração ao histórico
+                    if (!detentos[detentoIndex].historico) {
+                        detentos[detentoIndex].historico = [];
+                    }
+                    detentos[detentoIndex].historico.push(novaInfracao);
+                    
+                    // Reduzir score por infração (-10 pontos por infração)
+                    detentos[detentoIndex].score = Math.max(0, detentos[detentoIndex].score - 10);
+                    
+                    localStorage.setItem('detentos', JSON.stringify(detentos));
+                    
+                    // Limpar formulário
+                    infracaoForm.reset();
+                    
+                    // Recarregar histórico
+                    loadHistoricoDetento(detentoId);
+                    
+                    alert('Infração registrada com sucesso!');
+                }
+            });
+            
+            function loadHistoricoDetento(detentoId) {
+                const detento = getDetentoById(detentoId);
+                if (!detento) return;
+                
+                // Exibir informações do detento
+                document.getElementById('detentoInfo').innerHTML = `
+                    <p><strong>Nome:</strong> ${detento.nome}</p>
+                    <p><strong>Pavilhão:</strong> ${detento.pavilhao}</p>
+                    <p><strong>Regime:</strong> ${detento.regime}</p>
+                    <p><strong>Tempo de Pena:</strong> ${detento.tempoPena} anos</p>
+                    <p><strong>Score Comportamental:</strong> <span class="badge ${getScoreBadgeClass(detento.score)}">${detento.score}</span></p>
+                `;
+                
+                // Exibir histórico de infrações
+                const historicoInfracoes = document.getElementById('historicoInfracoes');
+                historicoInfracoes.innerHTML = '';
+                
+                if (detento.historico && detento.historico.length > 0) {
+                    detento.historico.forEach(infracao => {
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td>${formatarData(infracao.data)}</td>
+                            <td>${infracao.tipo}</td>
+                            <td>${infracao.descricao}</td>
+                            <td>
+                                <button class="btn btn-danger btn-sm" onclick="deleteInfracao(${detentoId}, ${infracao.id})">Excluir</button>
+                            </td>
+                        `;
+                        historicoInfracoes.appendChild(row);
+                    });
+                } else {
+                    historicoInfracoes.innerHTML = '<tr><td colspan="4" style="text-align: center;">Nenhuma infração registrada</td></tr>';
+                }
+                
+                // Exibir histórico de visitas
+                const historicoVisitas = document.getElementById('historicoVisitas');
+                historicoVisitas.innerHTML = '';
+                
+                const agendamentos = JSON.parse(localStorage.getItem('agendamentos') || '[]');
+                const visitasDetento = agendamentos.filter(a => a.detentoId === detentoId && a.status === 'Realizada');
+                
+                if (visitasDetento.length > 0) {
+                    visitasDetento.forEach(visita => {
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td>${formatarData(visita.data)}</td>
+                            <td>${visita.visitanteNome}</td>
+                            <td>${getParentescoByVisitante(visita.visitanteId)}</td>
+                        `;
+                        historicoVisitas.appendChild(row);
+                    });
+                } else {
+                    historicoVisitas.innerHTML = '<tr><td colspan="3" style="text-align: center;">Nenhuma visita realizada</td></tr>';
+                }
+            }
+            
+            // Status do Detento
+            const statusDetento = document.getElementById('statusDetento');
+            const statusDetalhes = document.getElementById('statusDetalhes');
+            const statusForm = document.getElementById('statusForm');
+            
+            statusDetento.addEventListener('change', function() {
+                const detentoId = this.value;
+                
+                if (detentoId) {
+                    loadStatusDetento(parseInt(detentoId));
+                    statusDetalhes.style.display = 'block';
+                } else {
+                    statusDetalhes.style.display = 'none';
+                }
+            });
+            
+            statusForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const detentoId = parseInt(statusDetento.value);
+                if (!detentoId) return;
+                
+                // Atualizar status do detento
+                const detentos = JSON.parse(localStorage.getItem('detentos') || '[]');
+                const detentoIndex = detentos.findIndex(d => d.id === detentoId);
+                
+                if (detentoIndex !== -1) {
+                    detentos[detentoIndex].pavilhao = document.getElementById('statusPavilhao').value;
+                    detentos[detentoIndex].regime = document.getElementById('statusRegime').value;
+                    detentos[detentoIndex].cela = document.getElementById('statusCela').value;
+                    detentos[detentoIndex].tempoVisita = document.getElementById('statusTempoVisita').value;
+                    
+                    localStorage.setItem('detentos', JSON.stringify(detentos));
+                    
+                    // Recarregar status
+                    loadStatusDetento(detentoId);
+                    
+                    alert('Status atualizado com sucesso!');
+                }
+            });
+            
+            function loadStatusDetento(detentoId) {
+                const detento = getDetentoById(detentoId);
+                if (!detento) return;
+                
+                // Exibir informações do detento
+                document.getElementById('statusInfo').innerHTML = `
+                    <p><strong>Nome:</strong> ${detento.nome}</p>
+                    <p><strong>Pavilhão:</strong> ${detento.pavilhao}</p>
+                    <p><strong>Regime:</strong> ${detento.regime}</p>
+                    <p><strong>Tipo de Cela:</strong> ${detento.cela}</p>
+                    <p><strong>Tempo de Visita:</strong> ${detento.tempoVisita} minutos</p>
+                    <p><strong>Tempo de Pena:</strong> ${detento.tempoPena} anos</p>
+                `;
+                
+                // Preencher formulário com valores atuais
+                document.getElementById('statusPavilhao').value = detento.pavilhao;
+                document.getElementById('statusRegime').value = detento.regime;
+                document.getElementById('statusCela').value = detento.cela;
+                document.getElementById('statusTempoVisita').value = detento.tempoVisita;
+                
+                // Exibir score comportamental
+                const scoreBar = document.getElementById('scoreBar');
+                const scoreText = document.getElementById('scoreText');
+                
+                scoreBar.className = 'status-fill ' + getScoreStatusClass(detento.score);
+                scoreBar.style.width = `${detento.score}%`;
+                
+                scoreText.textContent = `Score: ${detento.score}/100 - ${getScoreDescription(detento.score)}`;
+            }
+            
+            // Funções auxiliares
+            function getDetentoById(id) {
+                const detentos = JSON.parse(localStorage.getItem('detentos') || '[]');
+                return detentos.find(d => d.id === id);
+            }
+            
+            function getVisitaById(id) {
+                const visitas = JSON.parse(localStorage.getItem('visitas') || '[]');
+                return visitas.find(v => v.id === id);
+            }
+            
+            function getParentescoByVisitante(visitanteId) {
+                const visita = getVisitaById(visitanteId);
+                return visita ? visita.parentesco : '';
+            }
+            
+            function formatarData(data) {
+                if (!data) return '';
+                const partes = data.split('-');
+                return `${partes[2]}/${partes[1]}/${partes[0]}`;
+            }
+            
+            function getScoreBadgeClass(score) {
+                if (score >= 70) return 'badge-success';
+                if (score >= 40) return 'badge-warning';
+                return 'badge-danger';
+            }
+            
+            function getScoreStatusClass(score) {
+                if (score >= 70) return 'status-good';
+                if (score >= 40) return 'status-medium';
+                return 'status-bad';
+            }
+            
+            function getScoreDescription(score) {
+                if (score >= 70) return 'Comportamento Excelente';
+                if (score >= 40) return 'Comportamento Regular';
+                return 'Comportamento Ruim';
+            }
+            
+            function getStatusBadgeClass(status) {
+                switch(status) {
+                    case 'Pendente': return 'badge-warning';
+                    case 'Realizada': return 'badge-success';
+                    case 'Cancelada': return 'badge-danger';
+                    default: return 'badge-secondary';
+                }
+            }
+            
+            // Carregar lista de detentos quando a página é carregada
+            if (localStorage.getItem('currentUser')) {
+                loadDetentosList();
+            }
+        });
+        
+        // Funções globais para editar e excluir registros
+        function editDetento(id) {
+            // Implementar edição de detento
+            alert(`Editar detento com ID: ${id}`);
+        }
+        
+        function deleteDetento(id) {
+            if (confirm('Tem certeza que deseja excluir este detento?')) {
+                const detentos = JSON.parse(localStorage.getItem('detentos') || '[]');
+                const updatedDetentos = detentos.filter(d => d.id !== id);
+                localStorage.setItem('detentos', JSON.stringify(updatedDetentos));
+                
+                // Recarregar a lista
+                document.getElementById('detentosList').innerHTML = '';
+                const event = new Event('DOMContentLoaded');
+                document.dispatchEvent(event);
+            }
+        }
+        
+        function editVisita(id) {
+            alert(`Editar visita com ID: ${id}`);
+        }
+        
+        function deleteVisita(id) {
+            if (confirm('Tem certeza que deseja excluir esta visita?')) {
+                const visitas = JSON.parse(localStorage.getItem('visitas') || '[]');
+                const updatedVisitas = visitas.filter(v => v.id !== id);
+                localStorage.setItem('visitas', JSON.stringify(updatedVisitas));
+                
+                // Recarregar a lista
+                document.getElementById('visitasList').innerHTML = '';
+                const event = new Event('DOMContentLoaded');
+                document.dispatchEvent(event);
+            }
+        }
+        
+        function editAgendamento(id) {
+            alert(`Editar agendamento com ID: ${id}`);
+        }
+        
+        function deleteAgendamento(id) {
+            if (confirm('Tem certeza que deseja excluir este agendamento?')) {
+                const agendamentos = JSON.parse(localStorage.getItem('agendamentos') || '[]');
+                const updatedAgendamentos = agendamentos.filter(a => a.id !== id);
+                localStorage.setItem('agendamentos', JSON.stringify(updatedAgendamentos));
+                
+                // Recarregar a lista
+                document.getElementById('agendamentosList').innerHTML = '';
+                const event = new Event('DOMContentLoaded');
+                document.dispatchEvent(event);
+            }
+        }
+        
+        function confirmarVisita(id) {
+            if (confirm('Confirmar realização desta visita?')) {
+                const agendamentos = JSON.parse(localStorage.getItem('agendamentos') || '[]');
+                const agendamentoIndex = agendamentos.findIndex(a => a.id === id);
+                
+                if (agendamentoIndex !== -1) {
+                    agendamentos[agendamentoIndex].status = 'Realizada';
+                    localStorage.setItem('agendamentos', JSON.stringify(agendamentos));
+                    
+                    // Aumentar score do detento por boa conduta (+5 pontos por visita sem incidentes)
+                    const detentoId = agendamentos[agendamentoIndex].detentoId;
+                    const detentos = JSON.parse(localStorage.getItem('detentos') || '[]');
+                    const detentoIndex = detentos.findIndex(d => d.id === detentoId);
+                    
+                    if (detentoIndex !== -1) {
+                        detentos[detentoIndex].score = Math.min(100, detentos[detentoIndex].score + 5);
+                        localStorage.setItem('detentos', JSON.stringify(detentos));
+                    }
+                    
+                    // Recarregar a lista
+                    document.getElementById('agendamentosList').innerHTML = '';
+                    const event = new Event('DOMContentLoaded');
+                    document.dispatchEvent(event);
+                }
+            }
+        }
+        
+        function editAdvogado(id) {
+            alert(`Editar advogado com ID: ${id}`);
+        }
+        
+        function deleteAdvogado(id) {
+            if (confirm('Tem certeza que deseja excluir este advogado?')) {
+                const advogados = JSON.parse(localStorage.getItem('advogados') || '[]');
+                const updatedAdvogados = advogados.filter(a => a.id !== id);
+                localStorage.setItem('advogados', JSON.stringify(updatedAdvogados));
+                
+                // Recarregar a lista
+                document.getElementById('advogadosList').innerHTML = '';
+                const event = new Event('DOMContentLoaded');
+                document.dispatchEvent(event);
+            }
+        }
+        
+        function deleteInfracao(detentoId, infracaoId) {
+            if (confirm('Tem certeza que deseja excluir esta infração?')) {
+                const detentos = JSON.parse(localStorage.getItem('detentos') || '[]');
+                const detentoIndex = detentos.findIndex(d => d.id === detentoId);
+                
+                if (detentoIndex !== -1) {
+                    // Remover infração do histórico
+                    detentos[detentoIndex].historico = detentos[detentoIndex].historico.filter(h => h.id !== infracaoId);
+                    
+                    // Aumentar score ao remover infração (+10 pontos)
+                    detentos[detentoIndex].score = Math.min(100, detentos[detentoIndex].score + 10);
+                    
+                    localStorage.setItem('detentos', JSON.stringify(detentos));
+                    
+                    // Recarregar histórico
+                    document.getElementById('historicoInfracoes').innerHTML = '';
+                    const event = new Event('DOMContentLoaded');
+                    document.dispatchEvent(event);
+                }
+            }
+        }
+        
+        // Inicializar dados de exemplo se não existirem
+        if (!localStorage.getItem('users')) {
+            const users = [
+                {
+                    id: 1,
+                    name: "Inspetor Silva",
+                    email: "inspetor@presidio.gov.br",
+                    rg: "12345678",
+                    cpf: "123.456.789-00",
+                    position: "Inspetor Chefe",
+                    password: "admin123"
+                }
+            ];
+            localStorage.setItem('users', JSON.stringify(users));
+        }
+        
+        // Inicializar dados de exemplo para demonstração
+        if (!localStorage.getItem('detentos')) {
+            const detentos = [
+                {
+                    id: 1,
+                    nome: "João da Silva",
+                    idade: 35,
+                    endereco: "Rua A, 123 - Centro",
+                    altura: 175,
+                    peso: 70,
+                    foto: "",
+                    motivo: "Roubo qualificado",
+                    artigo: "Art. 157, §2º",
+                    objetivos: "Estudar direito e se reintegrar à sociedade",
+                    tempoPena: 8,
+                    pavilhao: "B",
+                    regime: "Fechado",
+                    cela: "Compartilhada",
+                    tempoVisita: 15,
+                    score: 75,
+                    historico: [
+                        {
+                            id: 1,
+                            tipo: "Desacato",
+                            descricao: "Desrespeito a agente penitenciário",
+                            data: "2023-05-10",
+                            dataRegistro: "10/05/2023"
+                        }
+                    ],
+                    dataCadastro: "01/01/2023"
+                },
+                {
+                    id: 2,
+                    nome: "Maria Oliveira",
+                    idade: 28,
+                    endereco: "Av. B, 456 - Jardim",
+                    altura: 160,
+                    peso: 55,
+                    foto: "",
+                    motivo: "Tráfico de drogas",
+                    artigo: "Art. 33",
+                    objetivos: "Fazer curso de panificação",
+                    tempoPena: 12,
+                    pavilhao: "A",
+                    regime: "Fechado",
+                    cela: "Compartilhada",
+                    tempoVisita: 10,
+                    score: 90,
+                    historico: [],
+                    dataCadastro: "15/02/2023"
+                }
+            ];
+            localStorage.setItem('detentos', JSON.stringify(detentos));
+        }
+    </script>
+</body>
+</html>
